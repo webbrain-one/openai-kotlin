@@ -14,6 +14,8 @@ import org.arvarik.openai.core.api.finetunes.CreateFineTuneResponse
 import org.arvarik.openai.core.api.finetunes.DeleteFineTuneRequest
 import org.arvarik.openai.core.api.finetunes.DeleteFineTuneResponse
 import org.arvarik.openai.core.api.finetunes.ListFineTunesResponse
+import org.arvarik.openai.core.api.finetunes.RetrieveFineTuneRequest
+import org.arvarik.openai.core.api.finetunes.RetrieveFineTuneResponse
 import org.arvarik.openai.core.api.images.CreateImageEditRequest
 import org.arvarik.openai.core.api.images.CreateImageEditResponse
 import org.arvarik.openai.core.api.images.CreateImageRequest
@@ -124,6 +126,14 @@ interface FineTunes {
      * @return The deletion request status.
      */
     suspend fun deleteFineTuneModel(request: DeleteFineTuneRequest): DeleteFineTuneResponse
+
+    /**
+     * Retrieves information about a fine-tune.
+     *
+     * @param request The retrieve fine tune request.
+     * @return The fine tune information.
+     */
+    suspend fun retrieveFineTune(request: RetrieveFineTuneRequest): RetrieveFineTuneResponse
 }
 
 interface Moderations {

@@ -13,6 +13,7 @@ import org.arvarik.openai.core.api.embeddings.CreateEmbeddingsRequest
 import org.arvarik.openai.core.api.images.CreateImageEditRequest
 import org.arvarik.openai.core.api.images.CreateImageRequest
 import org.arvarik.openai.core.api.images.CreateImageVariationRequest
+import org.arvarik.openai.core.api.finetunes.RetrieveFineTuneRequest
 import org.arvarik.openai.core.api.models.RetrieveModelRequest
 import org.arvarik.openai.core.api.moderations.CreateModerationRequest
 import kotlin.reflect.KSuspendFunction1
@@ -249,4 +250,18 @@ private fun printOutput(
     println("Calling the $api API with the model $model...")
     println("Input: $input\nTask: $task\nOutput:\n$output".trimEnd())
     println("====================================================================================================\n")
+}
+
+suspend fun retrieveFineTuneApiExample(openAI: OpenAIClient) {
+    val fineTuneId = "fine-tune-id"
+    val retrieveFineTuneRequest = RetrieveFineTuneRequest(fineTuneId = fineTuneId)
+    val output = openAI.retrieveFineTune(retrieveFineTuneRequest)
+
+    printOutput(
+        "RetrieveFineTune (/fine_tunes)",
+        "<no model used>",
+        "<no prompt used>",
+        "Retrieve metadata for the $fineTuneId fine-tune",
+        output.toString(),
+    )
 }
